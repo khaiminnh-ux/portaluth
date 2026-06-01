@@ -1,0 +1,1532 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Portal UTH - Trang chủ</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Be Vietnam Pro', sans-serif;
+    }
+
+    body {
+      background: #f3f4f6;
+      position: relative;
+      color: #333;
+    }
+
+    /* HEADER */
+    .header {
+      width: 100%;
+      height: 90px;
+      background: white;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 40px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+      position: relative;
+      z-index: 10;
+    }
+
+    .left-header {
+      display: flex;
+      align-items: center;
+      gap: 25px;
+    }
+
+    .menu-btn {
+      font-size: 32px;
+      cursor: pointer;
+      color: #008b95;
+      padding: 5px;
+      user-select: none;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+    }
+
+    .logo-badge {
+      background: #008b95;
+      color: white;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 16px;
+      letter-spacing: 0.5px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+
+    .logo-text {
+      line-height: 1.1;
+    }
+
+    .logo-text h2 {
+      color: #008b95;
+      font-size: 30px;
+    }
+
+    .logo-text span {
+      color: #d93025;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+
+    .user {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      font-weight: 600;
+      color: #333;
+      font-size: 15px;
+      cursor: pointer;
+    }
+
+    .avatar {
+      width: 45px;
+      height: 45px;
+      border-radius: 50%;
+      background: #ddd;
+      object-fit: cover;
+    }
+
+    /* SIDEBAR NAVIGATION */
+    .sidebar-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.4);
+      z-index: 999;
+      display: none;
+    }
+
+    .sidebar-overlay.active {
+      display: block;
+    }
+
+    .sidebar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 320px;
+      height: 100%;
+      background: white;
+      z-index: 1000;
+      transform: translateX(-100%);
+      transition: transform 0.3s ease-in-out;
+      box-shadow: 4px 0 15px rgba(0,0,0,0.1);
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto;
+    }
+
+    .sidebar.active {
+      transform: translateX(0);
+    }
+
+    .sidebar-logo-section {
+      padding: 25px 20px;
+      border-bottom: 1px solid #e5e7eb;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .sidebar-menu-list {
+      list-style: none;
+      padding: 15px 0;
+    }
+
+    .menu-item-parent {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 20px;
+      color: #008b95;
+      font-weight: 600;
+      font-size: 16px;
+      cursor: pointer;
+      user-select: none;
+      transition: background 0.2s;
+    }
+
+    .menu-item-parent:hover {
+      background: #f4fbfc;
+    }
+
+    .menu-item-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .menu-item-left svg {
+      color: #008b95;
+      min-width: 20px;
+    }
+
+    .chevron-icon {
+      transition: transform 0.2s ease;
+    }
+
+    .menu-item-parent.open .chevron-icon {
+      transform: rotate(180deg);
+    }
+
+    .submenu {
+      list-style: none;
+      background: #ffffff;
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.25s ease-out;
+      padding-left: 52px;
+    }
+
+    .submenu li a {
+      display: block;
+      padding: 10px 0;
+      color: #333333;
+      text-decoration: none;
+      font-size: 15px;
+      font-weight: 400;
+    }
+
+    .submenu li a:hover {
+      color: #008b95;
+    }
+
+    /* GENERAL CONTAINERS */
+    .container, .info-view-container, .dashboard-container {
+      width: 100%;
+      max-width: 1250px;
+      margin: 20px auto;
+      padding: 0 20px;
+    }
+
+    /* ========================================== */
+    /* STYLING VIEW 1: DASHBOARD (TRANG CHỦ CHÍNH)*/
+    /* ========================================== */
+    .dashboard-banner {
+      background: linear-gradient(135deg, #008b95 0%, #016a72 100%);
+      border-radius: 12px;
+      padding: 22px 25px;
+      color: white;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 15px rgba(0, 139, 149, 0.2);
+    }
+
+    .dashboard-banner h1 {
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 5px;
+      letter-spacing: 0.5px;
+    }
+
+    .dashboard-banner h2 {
+      font-size: 24px;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .dashboard-banner p {
+      font-size: 14px;
+      opacity: 0.95;
+      font-weight: 400;
+    }
+
+    .dashboard-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 20px;
+    }
+
+    .dashboard-left-column {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .db-card {
+      background: white;
+      border-radius: 12px;
+      padding: 18px 20px;
+      box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+    }
+
+    .db-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      border-bottom: 1px solid #f0f0f0;
+      padding-bottom: 10px;
+    }
+
+    .db-card-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: #008b95;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .db-card-btn {
+      color: #008b95;
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .db-card-btn:hover {
+      text-decoration: underline;
+    }
+
+    /* Mini student info dashboard layout */
+    .db-student-box {
+      display: flex;
+      gap: 20px;
+      align-items: center;
+    }
+
+    .db-student-avatar {
+      width: 90px;
+      height: 115px;
+      border: 1px solid #008b95;
+      border-radius: 6px;
+      object-fit: cover;
+    }
+
+    .db-student-details {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px 20px;
+      width: 100%;
+      font-size: 13.5px;
+    }
+
+    /* Khối thông báo và thống kê song song */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .stat-box {
+      background: white;
+      border-radius: 12px;
+      padding: 18px 20px;
+      box-shadow: 0 3px 12px rgba(0,0,0,0.04);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .stat-box.teal-bg {
+      background: #008b95;
+      color: white;
+    }
+
+    .stat-content h3 {
+      font-size: 15px;
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: #333;
+    }
+
+    .stat-box.teal-bg .stat-content h3 {
+      color: white;
+    }
+
+    .stat-content .number {
+      font-size: 28px;
+      font-weight: 800;
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+
+    .stat-link {
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .stat-link:hover {
+      text-decoration: underline;
+    }
+
+    .stat-link.red { color: #d93025; }
+    .stat-link.white { color: #ffffff; }
+
+    .stat-icon {
+      font-size: 24px;
+      opacity: 0.85;
+      display: flex;
+      align-items: center;
+    }
+
+    /* Grid layout for learning/tuition summary cards */
+    .db-summary-list {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .db-summary-item {
+      background: #f8fafc;
+      border-left: 4px solid #008b95;
+      padding: 10px 14px;
+      border-radius: 0 8px 8px 0;
+      font-size: 13.5px;
+    }
+
+    .db-summary-item.orange { border-left-color: #e09e50; }
+    .db-summary-item.blue { border-left-color: #3b82f6; }
+    .db-summary-item.purple { border-left-color: #9b59b6; }
+
+    /* Right column components */
+    .dashboard-right-column {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    /* Monthly Calendar Component */
+    .db-mini-calendar {
+      text-align: center;
+    }
+
+    .calendar-month-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: #333;
+      margin-bottom: 12px;
+    }
+
+    .calendar-days-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 6px 4px;
+      font-size: 12.5px;
+    }
+
+    .cal-day-header {
+      font-weight: 600;
+      color: #666;
+      padding-bottom: 4px;
+    }
+
+    .cal-day-cell {
+      height: 30px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 6px;
+      font-weight: 500;
+      color: #333;
+    }
+
+    .cal-day-cell.other-month { color: #ccc; }
+    .cal-day-cell.today {
+      background: #008b95;
+      color: white;
+      font-weight: 700;
+    }
+    .cal-day-cell.has-class {
+      background: #eff4fa;
+      border: 1px solid #3b82f6;
+      color: #3b82f6;
+    }
+
+    /* Quick Action Buttons Grid */
+    .quick-actions-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .action-btn-item {
+      background: #f4fbfc;
+      border: 1px solid #ceeef0;
+      border-radius: 8px;
+      padding: 12px 8px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #00666d;
+    }
+
+    .action-btn-item:hover {
+      background: #008b95;
+      color: white;
+      transform: translateY(-2px);
+    }
+
+    /* ========================================== */
+    /* STYLING VIEW 2: WEEKLY SCHEDULE GRID */
+    /* ========================================== */
+    .schedule-container-box {
+      background: white;
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 3px 15px rgba(0,0,0,0.05);
+      overflow-x: auto;
+    }
+
+    .toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    .toolbar-left input {
+      width: 180px;
+      height: 40px;
+      border: 1px solid #008b95;
+      border-radius: 6px;
+      padding: 0 12px;
+      font-size: 15px;
+      color: #333;
+      font-weight: 500;
+    }
+
+    .toolbar-right {
+      display: flex;
+      gap: 8px;
+    }
+
+    .toolbar-right button {
+      border: none;
+      background: #008b95;
+      color: white;
+      padding: 10px 18px;
+      border-radius: 6px;
+      font-size: 14px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .schedule { min-width: 1200px; }
+
+    .schedule-grid {
+      display: grid;
+      grid-template-columns: 60px 70px repeat(7, minmax(150px, 1fr));
+      border-top: 1px solid #e5e7eb;
+      border-left: 1px solid #e5e7eb;
+    }
+
+    .header-cell, .period {
+      background-color: #008b95;
+      color: white;
+      padding: 10px;
+      text-align: center;
+      font-weight: 600;
+      font-size: 14px;
+      border-right: 1px solid rgba(255,255,255,0.4);
+      border-bottom: 1px solid rgba(255,255,255,0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .session {
+      background-color: #008b95;
+      color: white;
+      padding: 10px;
+      text-align: center;
+      font-weight: 600;
+      font-size: 14px;
+      border-right: 1px solid rgba(255,255,255,0.4);
+      border-bottom: 1px solid rgba(255,255,255,0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      grid-row: span 2;
+    }
+
+    .header-cell {
+      flex-direction: column;
+      line-height: 1.4;
+      font-size: 13px;
+    }
+
+    .header-cell.col-span-2 { grid-column: span 2; font-size: 14px; }
+    .header-cell.active-day { background-color: #f5a000; }
+
+    .cell {
+      border-right: 1px solid #e5e7eb;
+      border-bottom: 1px solid #e5e7eb;
+      background-color: #fff;
+      min-height: 145px;
+      position: relative;
+    }
+
+    .cell.active-col { background-color: #fdf5e6; }
+
+    .card {
+      border-radius: 6px;
+      padding: 10px;
+      height: calc(100% - 10px);
+      margin: 5px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 12px;
+      color: #444;
+    }
+
+    .card.blue { background-color: #eff4fa; border-left: 4px solid #3b82f6; }
+    .card.orange { background-color: #f4ebd9; border-left: 4px solid #e09e50; }
+    .card.purple { background-color: #f0e6f6; border-left: 4px solid #9b59b6; }
+
+    .card .title { color: #0066b2; font-weight: 600; font-size: 13px; line-height: 1.3; }
+    .card .id-text { font-size: 11px; color: #111; }
+    .card .info-row { display: flex; align-items: flex-start; gap: 6px; color: #222; }
+    .card .info-row svg { min-width: 14px; margin-top: 2px; color: #008b95; }
+    .card .lms { margin-top: auto; color: #d93025; font-weight: 700; display: flex; align-items: center; gap: 4px; }
+
+    /* ========================================== */
+    /* STYLING VIEW 3: DETAILED INFO VIEW */
+    /* ========================================== */
+    .info-card-section {
+      background: white;
+      border-radius: 8px;
+      padding: 25px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+      margin-bottom: 25px;
+    }
+
+    .info-section-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: #008b95;
+      border-left: 4px solid #008b95;
+      padding-left: 12px;
+      margin-bottom: 25px;
+    }
+
+    .academic-wrapper { display: flex; gap: 40px; align-items: flex-start; }
+    
+    .student-avatar-box {
+      border: 1px solid #008b95;
+      border-radius: 8px;
+      padding: 6px;
+      background: #fff;
+      width: 165px;
+      height: 215px;
+      flex-shrink: 0;
+    }
+
+    .student-avatar-box img { width: 100%; height: 100%; object-fit: cover; border-radius: 4px; }
+
+    .grid-2-col { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px 40px; width: 100%; }
+    .grid-3-col { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px 25px; width: 100%; }
+
+    .data-item { font-size: 14.5px; color: #444; line-height: 1.5; }
+    .data-item span.label { color: #555; font-weight: 400; }
+    .data-item span.value { color: #111; font-weight: 600; }
+
+    .family-member-item { padding-bottom: 20px; margin-bottom: 20px; border-bottom: 1px dashed #e5e7eb; }
+    .family-member-item:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+    .family-member-title { font-size: 15px; color: #333; margin-bottom: 12px; }
+
+    /* ========================================== */
+    /* MODAL POPUP THÔNG BÁO */
+    /* ========================================== */
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.5);
+      z-index: 2000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    
+    .modal-overlay.active {
+      display: flex;
+    }
+    
+    .notice-modal {
+      background: white;
+      width: 100%;
+      max-width: 650px;
+      border-radius: 12px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+      overflow: hidden;
+      animation: modalFadeIn 0.3s ease;
+    }
+    
+    @keyframes modalFadeIn {
+      from { transform: translateY(-20px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    
+    .modal-header {
+      background: #008b95;
+      color: white;
+      padding: 16px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    
+    .modal-header h2 {
+      font-size: 18px;
+      font-weight: 700;
+    }
+    
+    .close-modal-btn {
+      font-size: 24px;
+      cursor: pointer;
+      color: white;
+      user-select: none;
+      line-height: 1;
+    }
+    
+    .modal-body {
+      padding: 20px;
+      max-height: 70vh;
+      overflow-y: auto;
+    }
+    
+    .notice-item-list {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+    
+    .notice-card {
+      border-bottom: 1px solid #f0f0f0;
+      padding-bottom: 12px;
+    }
+    
+    .notice-card:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+    
+    .notice-tag {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+    
+    .notice-tag.important { background: #fee2e2; color: #ef4444; }
+    .notice-tag.general { background: #e0f2fe; color: #0284c7; }
+    
+    .notice-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: #111;
+      margin-bottom: 4px;
+      line-height: 1.4;
+    }
+    
+    .notice-time {
+      font-size: 12px;
+      color: #777;
+      margin-bottom: 6px;
+    }
+    
+    .notice-desc {
+      font-size: 13.5px;
+      color: #444;
+      line-height: 1.5;
+    }
+
+    /* RESPONSIVE DESIGN TỐI ƯU */
+    @media(max-width: 1024px) {
+      .dashboard-grid { grid-template-columns: 1.5fr 1fr; gap: 15px; }
+    }
+
+    @media(max-width: 768px) {
+      .header { padding: 0 20px; height: 80px; }
+      .logo-text h2 { font-size: 22px; }
+      .logo-badge { width: 42px; height: 42px; font-size: 14px; }
+      .container, .info-view-container, .dashboard-container { width: 100%; border-radius: 0; margin: 10px 0; padding: 0 15px; }
+      .dashboard-grid { grid-template-columns: 1fr; gap: 15px; }
+      .stats-grid { grid-template-columns: 1fr; gap: 15px; }
+      .grid-2-col, .grid-3-col, .db-student-details, .db-summary-list { grid-template-columns: 1fr; }
+      .db-student-box { flex-direction: column; text-align: center; }
+      .academic-wrapper { flex-direction: column; align-items: center; gap: 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <div class="sidebar" id="sidebarMenu">
+    <div class="sidebar-logo-section">
+      <div class="logo" onclick="showView('dashboard')">
+        <div class="logo-badge">UTH</div>
+        <div class="logo-text">
+          <h2 style="font-size: 24px;">UTH</h2>
+          <span style="font-size: 9px;">UNIVERSITY OF TRANSPORT</span>
+        </div>
+      </div>
+    </div>
+    
+    <ul class="sidebar-menu-list">
+      <li>
+        <div class="menu-item-parent">
+          <div class="menu-item-left">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+            <span>Thông tin chung</span>
+          </div>
+          <svg class="chevron-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </div>
+        <ul class="submenu">
+          <li><a href="#" id="sideInfoBtn">Thông tin chi tiết</a></li>
+          <li><a href="#">Cập nhật thông tin</a></li>
+          <li><a href="#">Tin tức</a></li>
+        </ul>
+      </li>
+
+      <li>
+        <div class="menu-item-parent">
+          <div class="menu-item-left">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5-10-5z"></path><path d="M6 12v5c3 3 9 3 12 0v-5"></path></svg>
+            <span>Học tập</span>
+          </div>
+          <svg class="chevron-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </div>
+        <ul class="submenu">
+          <li><a href="#" id="sideScheduleBtn">Lịch học tuần</a></li>
+          <li><a href="#">Kết quả học tập</a></li>
+          <li><a href="#">Lịch thi</a></li>
+          <li><a href="#">Đăng ký học phần</a></li>
+        </ul>
+      </li>
+
+      <li>
+        <div class="menu-item-parent">
+          <div class="menu-item-left">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"></rect><line x1="1" y1="10" x2="23" y2="10"></line></svg>
+            <span>Công nợ học phí</span>
+          </div>
+          <svg class="chevron-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </div>
+        <ul class="submenu">
+          <li><a href="#">Tra cứu công nợ</a></li>
+          <li><a href="#">Thanh toán trực tuyến</a></li>
+        </ul>
+      </li>
+    </ul>
+  </div>
+
+  <div class="header">
+    <div class="left-header">
+      <div class="menu-btn" id="openMenuBtn">☰</div>
+      <div class="logo" id="logoHomeBtn">
+        <div class="logo-badge">UTH</div>
+        <div class="logo-text">
+          <h2>UTH</h2>
+          <span>UNIVERSITY OF TRANSPORT HOCHIMINH CITY</span>
+        </div>
+      </div>
+    </div>
+    <div class="user" id="userAvatarBtn">
+      <img class="avatar" src="https://i.ibb.co/VWV6YhX/avatar-khai.jpg" onerror="this.src='https://i.pravatar.cc/100'" alt="Avatar">
+      Nguyễn Minh Khải ▼
+    </div>
+  </div>
+
+  <div class="dashboard-container" id="dashboardView" style="display: block;">
+    
+    <div class="dashboard-banner">
+      <h1>CHÀO MỪNG BẠN QUAY TRỞ LẠI!</h1>
+      <h2>NGUYỄN MINH KHẢI</h2>
+      <p>Mã số sinh viên: <strong>087206014134</strong> | Ngành: <strong>Công nghệ thông tin (Smart Logistics)</strong></p>
+    </div>
+
+    <div class="dashboard-grid">
+      
+      <div class="dashboard-left-column">
+        
+        <div class="db-card">
+          <div class="db-card-header">
+            <div class="db-card-title">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+              Thông tin sinh viên
+            </div>
+            <div class="db-card-btn" id="dbViewInfoBtn">Xem chi tiết</div>
+          </div>
+          <div class="db-student-box">
+            <img class="db-student-avatar" src="https://i.ibb.co/VWV6YhX/avatar-khai.jpg" onerror="this.src='https://i.pravatar.cc/100'" alt="Sinh viên">
+            <div class="db-student-details">
+              <div><span style="color:#777">Họ tên:</span> <strong>Nguyễn Minh Khải</strong></div>
+              <div><span style="color:#777">Bậc đào tạo:</span> <strong>Đại học - Chính quy</strong></div>
+              <div><span style="color:#777">Lớp học phần:</span> <strong>CN24 Tiên Tiến</strong></div>
+              <div><span style="color:#777">Trạng thái:</span> <span style="color:green; font-weight:bold;">Đang học</span></div>
+              <div style="grid-column: span 2;"><span style="color:#777">Khoa:</span> <strong>Ban Công nghệ số</strong></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-box">
+            <div class="stat-content">
+              <h3>Thông báo/ sự kiện</h3>
+              <div class="number">5</div>
+              <div class="stat-link red" id="dbOpenNoticeBtn">Xem chi tiết</div>
+            </div>
+            <div class="stat-icon" style="color: #008b95;">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.9 2 2 2zm6-6v-5c0-3.07-1.63-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.64 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/></svg>
+            </div>
+          </div>
+
+          <div class="stat-box teal-bg">
+            <div class="stat-content">
+              <h3>Lịch học trong tuần</h3>
+              <div class="number">6</div>
+              <div class="stat-link white" id="dbOpenScheduleBtn">Xem chi tiết</div>
+            </div>
+            <div class="stat-icon">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+            </div>
+          </div>
+        </div>
+
+        <div class="db-card">
+          <div class="db-card-header">
+            <div class="db-card-title">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+              Môn học tiêu biểu tuần này
+            </div>
+            <div class="db-card-btn" id="dbViewScheduleBtn">Xem chi tiết</div>
+          </div>
+          <div class="db-summary-list">
+            <div class="db-summary-item blue">
+              <strong>Thứ 3 (Ca 2):</strong> Chuyên đề Hệ thống giao thông thông minh (Phòng C006)
+            </div>
+            <div class="db-summary-item orange">
+              <strong>Thứ 2 (Ca 4):</strong> Thương mại điện tử (Phòng B104)
+            </div>
+            <div class="db-summary-item purple">
+              <strong>Thứ 2 (Ca 5):</strong> Kiến trúc máy tính (Phòng B202)
+            </div>
+            <div class="db-summary-item blue">
+              <strong>Thứ 7 (Ca 2):</strong> Ngôn ngữ lập trình Python (Phòng B305)
+            </div>
+          </div>
+        </div>
+
+        <div class="db-card">
+          <div class="db-card-header">
+            <div class="db-card-title">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"></rect><line x1="1" y1="10" x2="23" y2="10"></line></svg>
+              Tình trạng công nợ học phí
+            </div>
+            <div class="db-card-btn">Chi tiết học phí</div>
+          </div>
+          <div class="db-student-details" style="grid-template-columns: repeat(3, 1fr);">
+            <div><span style="color:#777">Học kỳ hiện tại:</span> <br><strong>Học kỳ 2 (2025-2026)</strong></div>
+            <div><span style="color:#777">Tổng học phí:</span> <br><strong style="color:#333;">Đã xử lý</strong></div>
+            <div><span style="color:#777">Còn nợ:</span> <br><strong style="color:green;">0 VNĐ (Hoàn thành)</strong></div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="dashboard-right-column">
+        
+        <div class="db-card">
+          <div class="calendar-month-title">Tháng 05 - 2026</div>
+          <div class="calendar-days-grid">
+            <div class="cal-day-header">T2</div><div class="cal-day-header">T3</div>
+            <div class="cal-day-header">T4</div><div class="cal-day-header">T5</div>
+            <div class="cal-day-header">T6</div><div class="cal-day-header">T7</div>
+            <div class="cal-day-header">CN</div>
+            
+            <div class="cal-day-cell other-month">27</div><div class="cal-day-cell other-month">28</div>
+            <div class="cal-day-cell other-month">29</div><div class="cal-day-cell other-month">30</div>
+            <div class="cal-day-cell">1</div><div class="cal-day-cell">2</div><div class="cal-day-cell">3</div>
+
+            <div class="cal-day-cell">4</div><div class="cal-day-cell">5</div>
+            <div class="cal-day-cell">6</div><div class="cal-day-cell">7</div>
+            <div class="cal-day-cell">8</div><div class="cal-day-cell">9</div><div class="cal-day-cell">10</div>
+
+            <div class="cal-day-cell">11</div><div class="cal-day-cell">12</div>
+            <div class="cal-day-cell">13</div><div class="cal-day-cell">14</div>
+            <div class="cal-day-cell">15</div><div class="cal-day-cell">16</div><div class="cal-day-cell">17</div>
+
+            <div class="cal-day-cell">18</div><div class="cal-day-cell">19</div>
+            <div class="cal-day-cell">20</div><div class="cal-day-cell">21</div>
+            <div class="cal-day-cell">22</div><div class="cal-day-cell">23</div><div class="cal-day-cell">24</div>
+
+            <div class="cal-day-cell has-class">25</div><div class="cal-day-cell today">26</div>
+            <div class="cal-day-cell">27</div><div class="cal-day-cell">28</div>
+            <div class="cal-day-cell">29</div><div class="cal-day-cell has-class">30</div><div class="cal-day-cell">31</div>
+          </div>
+        </div>
+
+        <div class="db-card">
+          <div class="calendar-month-title" style="text-align: left; margin-bottom: 12px;">Đào tạo trực tuyến</div>
+          <div class="quick-actions-grid">
+            <div class="action-btn-item" onclick="window.open('https://lms.ut.edu.vn')">Hệ thống LMS</div>
+            <div class="action-btn-item" id="actScheduleBtn">Lịch học tuần</div>
+            <div class="action-btn-item">Khảo sát ý kiến</div>
+            <div class="action-btn-item" id="actInfoBtn">Hồ sơ cá nhân</div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+
+  <div class="container" id="scheduleView" style="display: none;">
+    <div class="schedule-container-box">
+      <div class="toolbar">
+        <div class="toolbar-left">
+          <input type="date" id="datePicker" value="2026-05-25">
+        </div>
+        <div class="toolbar-right">
+          <button id="prevWeek">←</button>
+          <button id="currentWeek">HIỆN TẠI</button>
+          <button id="nextWeek">→</button>
+        </div>
+      </div>
+
+      <div class="schedule">
+        <div class="schedule-grid">
+          
+          <div class="header-cell col-span-2">Ca học</div>
+          <div class="header-cell active-day" id="day1">Thứ 2<br>25/05/2026</div>
+          <div class="header-cell" id="day2">Thứ 3<br>26/05/2026</div>
+          <div class="header-cell" id="day3">Thứ 4<br>27/05/2026</div>
+          <div class="header-cell" id="day4">Thứ 5<br>28/05/2026</div>
+          <div class="header-cell" id="day5">Thứ 6<br>29/05/2026</div>
+          <div class="header-cell" id="day6">Thứ 7<br>30/05/2026</div>
+          <div class="header-cell" id="day7">Chủ nhật<br>31/05/2026</div>
+
+          <div class="session">Sáng</div>
+          <div class="period">Ca 1</div>
+          <div class="cell active-col"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div>
+
+          <div class="period">Ca 2</div>
+          <div class="cell active-col"></div>
+          
+          <div class="cell" id="slot-ca2-thu3">
+            <div class="card blue">
+              <div class="title">Chuyên đề Hệ thống giao thông thông minh</div>
+              <div class="id-text">012012203810</div>
+              <div class="info-row">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"></path></svg>
+                Tiết: 4 - 6
+              </div>
+              <div class="info-row">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                09:25 - 11:55
+              </div>
+              <div class="info-row">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="2" width="16" height="20" rx="2" ry="2"></rect><path d="M9 22v-4h6v4"></path><path d="M8 6h.01"></path><path d="M16 6h.01"></path><path d="M12 6h.01"></path></svg>
+                Phòng: C006 - CS1 (P.Thạnh Mỹ Tây, TP.HCM)
+              </div>
+              <div class="lms">LMS</div>
+            </div>
+          </div>
+          
+          <div class="cell"></div><div class="cell"></div><div class="cell"></div>
+          
+          <div class="cell" id="slot-ca2-thu7">
+            <div class="card blue">
+              <div class="title">Ngôn ngữ lập trình Python</div>
+              <div class="id-text">012012410010</div>
+              <div class="info-row">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"></path></svg>
+                Tiết: 4 - 6
+              </div>
+              <div class="info-row">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                09:25 - 11:55
+              </div>
+              <div class="info-row">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="2" width="16" height="20" rx="2" ry="2"></rect><path d="M9 22v-4h6v4"></path><path d="M8 6h.01"></path><path d="M16 6h.01"></path></svg>
+                Phòng: B305 - CS1 (P.Thạnh Mỹ Tây, TP.HCM)
+              </div>
+              <div class="lms">LMS</div>
+            </div>
+          </div>
+          <div class="cell"></div>
+
+          <div class="session">Chiều</div>
+          <div class="period">Ca 3</div>
+          <div class="cell active-col"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div>
+
+          <div class="period">Ca 4</div>
+          <div class="cell active-col" id="slot-ca4-thu2">
+            <div class="card orange">
+              <div class="title">Thương mại điện tử</div>
+              <div class="id-text">012012400602</div>
+              <div class="info-row">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"></path></svg>
+                Tiết: 10 - 12
+              </div>
+              <div class="info-row">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                14:50 - 17:20
+              </div>
+              <div class="info-row">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="2" width="16" height="20" rx="2" ry="2"></rect><path d="M9 22v-4h6v4"></path></svg>
+                Phòng: B104 - CS1 (P.Thạnh Mỹ Tây, TP.HCM)
+              </div>
+              <div class="lms">LMS</div>
+            </div>
+          </div>
+          <div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div>
+
+          <div class="session">Tối</div>
+          <div class="period">Ca 5</div>
+          <div class="cell active-col" id="slot-ca5-thu2">
+              <div class="card purple">
+                  <div class="title">Kiến trúc máy tính</div>
+                  <div class="id-text">012015501100</div>
+                  <div class="info-row">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"></path></svg>
+                    Tiết: 13 - 15
+                  </div>
+                  <div class="info-row">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                    17:30 - 20:00
+                  </div>
+                  <div class="info-row">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="2" width="16" height="20" rx="2" ry="2"></rect><path d="M9 22v-4h6v4"></path></svg>
+                    Phòng: B202 - CS1 (P.Thạnh Mỹ Tây, TP.HCM)
+                  </div>
+                  <div class="lms">LMS</div>
+                </div>
+          </div>
+          <div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div>
+
+          <div class="period">Ca 6</div>
+          <div class="cell active-col"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="info-view-container" id="infoDetailView" style="display: none;">
+    
+    <div class="info-card-section">
+      <div class="info-section-title">| Thông tin học vấn</div>
+      <div class="academic-wrapper">
+        <div class="student-avatar-box">
+          <img src="https://i.ibb.co/VWV6YhX/avatar-khai.jpg" onerror="this.src='https://i.pravatar.cc/100'" alt="Sinh viên Nguyễn Minh Khải">
+        </div>
+        <div class="grid-2-col">
+          <div class="data-item"><span class="label">Họ tên:</span> <span class="value">Nguyễn Minh Khải</span></div>
+          <div class="data-item"><span class="label">Mã số sinh viên:</span> <span class="value">087206014134</span></div>
+          <div class="data-item"><span class="label">Bậc đào tạo:</span> <span class="value">Đại học - chính quy</span></div>
+          <div class="data-item"><span class="label">Ngày sinh:</span> <span class="value">20/09/2006</span></div>
+          <div class="data-item"><span class="label">Loại hình đào tạo:</span> <span class="value">Tiên tiến</span></div>
+          <div class="data-item"><span class="label">Ngày nhập học:</span> <span class="value">27/08/2024</span></div>
+          <div class="data-item"><span class="label">Trạng thái sinh viên:</span> <span class="value">Đang học</span></div>
+          <div class="data-item"><span class="label">Khoa:</span> <span class="value">Ban Công nghệ số</span></div>
+          <div class="data-item"><span class="label">Ngành:</span> <span class="value">Công nghệ thông tin</span></div>
+          <div class="data-item"><span class="label">Chuyên ngành:</span> <span class="value">Smart logistics</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="info-card-section">
+      <div class="info-section-title">| Thông tin cá nhân</div>
+      <div class="grid-3-col">
+        <div class="data-item"><span class="label">Giới tính:</span> <span class="value">Nam</span></div>
+        <div class="data-item"><span class="label">Khóa học:</span> <span class="value">2024</span></div>
+        <div class="data-item"><span class="label">Nguyên quán:</span> <span class="value">188 tổ 18 ấp 3 xã Mỹ Ngãi, Thành phố Cao Lãnh, tỉnh Đồng Tháp</span></div>
+        
+        <div class="data-item"><span class="label">Dân tộc:</span> <span class="value">Kinh</span></div>
+        <div class="data-item"><span class="label">Tôn giáo:</span> <span class="value">Không</span></div>
+        <div class="data-item"><span class="label">Quốc tịch:</span> <span class="value">Việt Nam</span></div>
+        
+        <div class="data-item"><span class="label">Ngày vào Đoàn:</span> <span class="value">25/03/2022</span></div>
+        <div class="data-item"><span class="label">Ngày vào Đảng:</span> <span class="value">Chưa cập nhật</span></div>
+        <div class="data-item"><span class="label">Số điện thoại cá nhân:</span> <span class="value">0813994693</span></div>
+        
+        <div class="data-item"><span class="label">Số điện thoại khẩn cấp:</span> <span class="value">0345744340</span></div>
+        <div class="data-item"><span class="label">Email cá nhân:</span> <span class="value">Khaiminhh@gmail.com</span></div>
+        <div class="data-item"><span class="label">Email sinh viên:</span> <span class="value">khainm4134@ut.edu.vn</span></div>
+        
+        <div class="data-item"><span class="label">STK ngân hàng:</span> <span class="value">9999920092006</span></div>
+        <div class="data-item"><span class="label">Tên ngân hàng:</span> <span class="value">MBBank - Quân đội</span></div>
+        <div class="data-item"><span class="label">Chi nhánh ngân hàng:</span> <span class="value">Cao Lãnh</span></div>
+        
+        <div class="data-item"><span class="label">Số CCCD:</span> <span class="value">087206014134</span></div>
+        <div class="data-item"><span class="label">Ngày cấp:</span> <span class="value">02/06/2021</span></div>
+        <div class="data-item"><span class="label">Ngày hết hạn:</span> <span class="value">20/09/2029</span></div>
+        
+        <div class="data-item" style="grid-column: span 3;"><span class="label">Nơi cấp:</span> <span class="value">Cục Cảnh sát quản lý hành chính về trật tự xã hội</span></div>
+        
+        <div class="data-item"><span class="label">Mã BHXH/BHYT:</span> <span class="value">8723746199</span></div>
+        <div class="data-item" style="grid-column: span 2;"><span class="label">Nơi KCB BD:</span> <span class="value">Bệnh viện đa khoa Gia Định</span></div>
+        
+        <div class="data-item"><span class="label">Nơi sinh:</span> <span class="value">Phường Mỹ Ngãi, Đồng Tháp</span></div>
+        <div class="data-item" style="grid-column: span 2;"><span class="label">Quê quán:</span> <span class="value">Phường Mỹ Ngãi, Đồng Tháp</span></div>
+        
+        <div class="data-item" style="grid-column: span 3;"><span class="label">Hộ khẩu thường trú:</span> <span class="value">tổ 18 khóm 8 Phường Mỹ Ngãi, tỉnh Đồng Tháp , Phường Mỹ Ngãi, Đồng Tháp</span></div>
+        <div class="data-item" style="grid-column: span 3;"><span class="label">Địa chỉ liên lạc:</span> <span class="value">tổ 18 khóm 8 Phường Mỹ Ngãi, tỉnh Đồng Tháp , Phường Mỹ Ngãi, Đồng Tháp</span></div>
+      </div>
+    </div>
+
+    <div class="info-card-section">
+      <div class="info-section-title">| Thông tin gia đình</div>
+      
+      <div class="family-member-item">
+        <div class="family-member-title">Họ tên Em trai: <strong>Nguyễn Lê Hải Đăng</strong></div>
+        <div class="grid-3-col">
+          <div class="data-item"><span class="label">Ngày sinh:</span> <span class="value">5/9/2008</span></div>
+          <div class="data-item"><span class="label">Quốc tịch:</span> <span class="value">Việt Nam</span></div>
+          <div class="data-item"><span class="label">Dân tộc:</span> <span class="value">Kinh</span></div>
+          <div class="data-item"><span class="label">Nghề nghiệp:</span> <span class="value">Học Sinh</span></div>
+          <div class="data-item"><span class="label">Số điện thoại:</span> <span class="value">0854812011</span></div>
+          <div class="data-item"><span class="label">Tôn giáo:</span> <span class="value">Không</span></div>
+          <div class="data-item" style="grid-column: span 3;"><span class="label">Hộ khẩu/Nơi ở:</span> <span class="value">188, tổ 18 ấp 3, xã Mỹ Ngãi, Thành phố Cao Lãnh, tỉnh Đồng Tháp</span></div>
+        </div>
+      </div>
+
+      <div class="family-member-item">
+        <div class="family-member-title">Họ tên Em gái: <strong>Nguyễn Hoàng Thiên Kim</strong></div>
+        <div class="grid-3-col">
+          <div class="data-item"><span class="label">Ngày sinh:</span> <span class="value">2015</span></div>
+          <div class="data-item"><span class="label">Quốc tịch:</span> <span class="value">Việt Nam</span></div>
+          <div class="data-item"><span class="label">Dân tộc:</span> <span class="value">Kinh</span></div>
+          <div class="data-item"><span class="label">Nghề nghiệp:</span> <span class="value">Học Sinh</span></div>
+          <div class="data-item"><span class="label">Số điện thoại:</span> <span class="value">0854812011</span></div>
+          <div class="data-item"><span class="label">Tôn giáo:</span> <span class="value">Không</span></div>
+          <div class="data-item" style="grid-column: span 3;"><span class="label">Hộ khẩu/Nơi ở:</span> <span class="value">188, tổ 18 ấp 3, xã Mỹ Ngãi, Thành phố Cao Lãnh, tỉnh Đồng Tháp</span></div>
+        </div>
+      </div>
+
+      <div class="family-member-item">
+        <div class="family-member-title">Họ tên Cha: <strong>Nguyễn Văn Tiền</strong></div>
+        <div class="grid-3-col">
+          <div class="data-item"><span class="label">Ngày sinh:</span> <span class="value">10/04/1982</span></div>
+          <div class="data-item"><span class="label">Quốc tịch:</span> <span class="value">Việt Nam</span></div>
+          <div class="data-item"><span class="label">Dân tộc:</span> <span class="value">Kinh</span></div>
+          <div class="data-item"><span class="label">Nghề nghiệp:</span> <span class="value">Làm ruộng</span></div>
+          <div class="data-item"><span class="label">Số điện thoại:</span> <span class="value">0854812011</span></div>
+          <div class="data-item"><span class="label">Tôn giáo:</span> <span class="value">Không</span></div>
+          <div class="data-item" style="grid-column: span 3;"><span class="label">Hộ khẩu/Nơi ở:</span> <span class="value">188, tổ 18 ấp 3, xã Mỹ Ngãi, Thành phố Cao Lãnh, tỉnh Đồng Tháp</span></div>
+        </div>
+      </div>
+
+      <div class="family-member-item">
+        <div class="family-member-title">Họ tên Mẹ: <strong>Lê Thị Kim Chi</strong></div>
+        <div class="grid-3-col">
+          <div class="data-item"><span class="label">Ngày sinh:</span> <span class="value">10/7/1985</span></div>
+          <div class="data-item"><span class="label">Quốc tịch:</span> <span class="value">Việt Nam</span></div>
+          <div class="data-item"><span class="label">Dân tộc:</span> <span class="value">Kinh</span></div>
+          <div class="data-item"><span class="label">Nghề nghiệp:</span> <span class="value">Làm ruộng</span></div>
+          <div class="data-item"><span class="label">Số điện thoại:</span> <span class="value">0854812011</span></div>
+          <div class="data-item"><span class="label">Tôn giáo:</span> <span class="value">Không</span></div>
+          <div class="data-item" style="grid-column: span 3;"><span class="label">Hộ khẩu/Nơi ở:</span> <span class="value">188, tổ 18 ấp 3, xã Mỹ Ngãi, Thành phố Cao Lãnh, tỉnh Đồng Tháp</span></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="noticeModalOverlay">
+    <div class="notice-modal">
+      <div class="modal-header">
+        <h2>Thông báo & Sự kiện mới</h2>
+        <div class="close-modal-btn" id="closeNoticeModalBtn">&times;</div>
+      </div>
+      <div class="modal-body">
+        <div class="notice-item-list">
+          
+          <div class="notice-card">
+            <span class="notice-tag important">Quan trọng</span>
+            <div class="notice-title"><a href="Ke_Hoach_Thuc_Tap_Chuyen_Nghanh_Smart_Logistics.pdf" target="_blank" style="color:inherit;text-decoration:none;cursor:pointer;">Kế hoạch chi tiết đợt Thực tập giữa khóa và Tham quan doanh nghiệp thực tế tại TP. Cần Thơ</a></div>
+            <div class="notice-time">31/05/2026 - Khoa CNTT (Ban Công nghệ số)</div>
+            <div class="notice-desc">Điều động bắt buộc sinh viên Nguyễn Minh Khải (MSSV: 087206014134) tham gia hành trình khảo sát thực tế tự động hóa kho bãi, mô hình chuỗi cung ứng, phần mềm WMS, TMS từ ngày 25/06/2026 đến 01/07/2026 tại TP. Cần Thơ.</div>
+          </div>
+
+          <div class="notice-card">
+            <span class="notice-tag general">Tin học vụ</span>
+            <div class="notice-title">Cập nhật thời khóa biểu học kỳ 2 (Năm học 2025-2026) trên hệ thống Portal</div>
+            <div class="notice-time">24/05/2026 - Phòng Đào tạo</div>
+            <div class="notice-desc">Sinh viên lưu ý kiểm tra lại các phòng học mới bổ sung của các môn Chuyên đề Hệ thống giao thông thông minh và Ngôn ngữ Python để đi học đúng ca.</div>
+          </div>
+
+          <div class="notice-card">
+            <span class="notice-tag general">Khảo sát</span>
+            <div class="notice-title">Mở link lấy ý kiến phản hồi của sinh viên về công tác giảng dạy học phần kỳ 2</div>
+            <div class="notice-time">18/05/2026 - Phòng Khảo thí & Đảm bảo chất lượng</div>
+            <div class="notice-desc">Yêu cầu toàn bộ sinh viên khóa 2024 truy cập liên kết khảo sát trực tuyến trước ngày 10/06/2026 để hoàn thành nghĩa vụ đánh giá học phần.</div>
+          </div>
+
+          <div class="notice-card">
+            <span class="notice-tag general">Học phí</span>
+            <div class="notice-title">Xác nhận hoàn thành nghĩa vụ học phí Học kỳ 2 (2025-2026)</div>
+            <div class="notice-time">10/05/2026 - Phòng Kế hoạch tài chính</div>
+            <div class="notice-desc">Hệ thống đã cập nhật trạng thái "Đã xử lý - Hoàn thành công nợ (0 VNĐ)" cho các tài khoản nộp qua app ngân hàng MBBank liên kết chính thức.</div>
+          </div>
+
+          <div class="notice-card">
+            <span class="notice-tag general">Hoạt động</span>
+            <div class="notice-title">Phát động cuộc thi Sáng tạo Ý tưởng Chuỗi cung ứng Xanh - Smart Logistics UTH</div>
+            <div class="notice-time">02/05/2026 - Đoàn Thanh niên - Hội Sinh viên</div>
+            <div class="notice-desc">Sân chơi nghiên cứu ứng dụng công nghệ số vào điều phối vận tải logistics dành riêng cho sinh viên khối ngành kỹ thuật công nghệ giao thông.</div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // 1. LOGIC CHUYỂN TRANG (SINGLE PAGE APPLICATION)
+    const viewDashboard = document.getElementById("dashboardView");
+    const viewSchedule = document.getElementById("scheduleView");
+    const viewInfoDetail = document.getElementById("infoDetailView");
+
+    function showView(viewName) {
+      // Ẩn tất cả các view trước
+      viewDashboard.style.display = "none";
+      viewSchedule.style.display = "none";
+      viewInfoDetail.style.display = "none";
+
+      // Hiển thị view được chọn
+      if (viewName === 'dashboard') {
+        viewDashboard.style.display = "block";
+      } else if (viewName === 'schedule') {
+        viewSchedule.style.display = "block";
+      } else if (viewName === 'info') {
+        viewInfoDetail.style.display = "block";
+      }
+
+      // Tự động cuộn lên đầu trang và đóng menu sidebar
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      document.getElementById("sidebarMenu").classList.remove("active");
+      document.getElementById("sidebarOverlay").classList.remove("active");
+    }
+
+    // Đăng ký sự kiện Click cho các phần tử điều hướng
+    document.getElementById("logoHomeBtn").addEventListener("click", () => showView('dashboard'));
+    document.getElementById("userAvatarBtn").addEventListener("click", () => showView('info'));
+    document.getElementById("sideInfoBtn").addEventListener("click", (e) => { e.preventDefault(); showView('info'); });
+    document.getElementById("sideScheduleBtn").addEventListener("click", (e) => { e.preventDefault(); showView('schedule'); });
+    
+    // Nút điều hướng từ Dashboard
+    document.getElementById("dbViewInfoBtn").addEventListener("click", () => showView('info'));
+    document.getElementById("dbViewScheduleBtn").addEventListener("click", () => showView('schedule'));
+    document.getElementById("dbOpenScheduleBtn").addEventListener("click", () => showView('schedule'));
+    document.getElementById("actScheduleBtn").addEventListener("click", () => showView('schedule'));
+    document.getElementById("actInfoBtn").addEventListener("click", () => showView('info'));
+
+
+    // 2. LOGIC ĐÓNG/MỞ SIDEBAR MENU (☰)
+    const openMenuBtn = document.getElementById("openMenuBtn");
+    const sidebarMenu = document.getElementById("sidebarMenu");
+    const sidebarOverlay = document.getElementById("sidebarOverlay");
+
+    if(openMenuBtn) {
+      openMenuBtn.addEventListener("click", () => {
+        sidebarMenu.classList.add("active");
+        sidebarOverlay.classList.add("active");
+      });
+    }
+
+    if(sidebarOverlay) {
+      sidebarOverlay.addEventListener("click", () => {
+        sidebarMenu.classList.remove("active");
+        sidebarOverlay.classList.remove("active");
+        document.getElementById("noticeModalOverlay").classList.remove("active");
+      });
+    }
+
+
+    // 3. HIỆU ỨNG THẢ XUỐNG (ACCORDION SUBMENU) TRONG SIDEBAR
+    const parentMenus = document.querySelectorAll(".menu-item-parent");
+    parentMenus.forEach(parent => {
+      parent.addEventListener("click", () => {
+        parent.classList.toggle("open");
+        const submenu = parent.nextElementSibling;
+        if (submenu && submenu.classList.contains("submenu")) {
+          if (parent.classList.contains("open")) {
+            submenu.style.maxHeight = submenu.scrollHeight + "px";
+          } else {
+            submenu.style.maxHeight = "0px";
+          }
+        }
+      });
+    });
+
+
+    // 4. LOGIC ĐIỀU HƯỚNG LỊCH HỌC TUẦN
+    
+// Tự động lấy tuần hiện tại theo thời gian thực
+const today = new Date();
+const day = today.getDay();
+const mondayOffset = day === 0 ? -6 : 1 - day;
+const baseDate = new Date(today);
+baseDate.setDate(today.getDate() + mondayOffset);
+ 
+    let currentStartDate = new Date(baseDate);
+
+    const datePicker = document.getElementById("datePicker");
+    const prevBtn = document.getElementById("prevWeek");
+    const nextBtn = document.getElementById("nextWeek");
+    const currentBtn = document.getElementById("currentWeek");
+
+    const cardsData = {
+      "slot-ca2-thu3": document.getElementById("slot-ca2-thu3") ? document.getElementById("slot-ca2-thu3").innerHTML : "",
+      "slot-ca2-thu7": document.getElementById("slot-ca2-thu7") ? document.getElementById("slot-ca2-thu7").innerHTML : "",
+      "slot-ca4-thu2": document.getElementById("slot-ca4-thu2") ? document.getElementById("slot-ca4-thu2").innerHTML : "",
+      "slot-ca5-thu2": document.getElementById("slot-ca5-thu2") ? document.getElementById("slot-ca5-thu2").innerHTML : "",
+    };
+
+    function formatDate(date) {
+      let d = date.getDate().toString().padStart(2, '0');
+      let m = (date.getMonth() + 1).toString().padStart(2, '0');
+      let y = date.getFullYear();
+      return `${d}/${m}/${y}`;
+    }
+
+    function updateScheduleHeaders(startDate) {
+      const daysOfWeek = ["Thứ 2", "Thứ 3", "Thứ 4", "Thứ 5", "Thứ 6", "Thứ 7", "Chủ nhật"];
+      let tempDate = new Date(startDate);
+      
+      for (let i = 1; i <= 7; i++) {
+        const dayCell = document.getElementById(`day${i}`);
+        if(dayCell) {
+          dayCell.innerHTML = `${daysOfWeek[i-1]}<br>${formatDate(tempDate)}`;
+        }
+        tempDate.setDate(tempDate.getDate() + 1);
+      }
+
+      if(datePicker) {
+        let yyyy = startDate.getFullYear();
+        let mm = (startDate.getMonth() + 1).toString().padStart(2, '0');
+        let dd = startDate.getDate().toString().padStart(2, '0');
+        datePicker.value = `${yyyy}-${mm}-${dd}`;
+      }
+
+      const minDateLimit = new Date("2026-05-25");
+      const maxDateLimit = new Date("2026-07-13");
+      const showClasses = startDate >= minDateLimit && startDate <= maxDateLimit;
+
+      for (const [id, htmlContent] of Object.entries(cardsData)) {
+        const targetCell = document.getElementById(id);
+        if(targetCell) {
+          targetCell.innerHTML = showClasses ? htmlContent : "";
+        }
+      }
+    }
+
+    if(nextBtn) {
+      nextBtn.addEventListener("click", () => {
+        let maxAllowedWeek = new Date("2026-07-13"); 
+        let nextWeekDate = new Date(currentStartDate);
+        nextWeekDate.setDate(nextWeekDate.getDate() + 7);
+
+        if (nextWeekDate <= maxAllowedWeek) {
+          currentStartDate = nextWeekDate;
+          updateScheduleHeaders(currentStartDate);
+        } else {
+          alert("Lịch hiển thị tối đa đến mốc tuần ngày 15/07/2026.");
+        }
+      });
+    }
+
+    if(prevBtn) {
+      prevBtn.addEventListener("click", () => {
+        let minAllowedWeek = new Date("2026-05-25");
+        let prevWeekDate = new Date(currentStartDate);
+        prevWeekDate.setDate(prevWeekDate.getDate() - 7);
+
+        if (prevWeekDate >= minAllowedWeek) {
+          currentStartDate = prevWeekDate;
+          updateScheduleHeaders(currentStartDate);
+        }
+      });
+    }
+
+    if(currentBtn) {
+      currentBtn.addEventListener("click", () => {
+        const now = new Date();
+        const d = now.getDay();
+        const offset = d === 0 ? -6 : 1 - d;
+        currentStartDate = new Date(now);
+        currentStartDate.setDate(now.getDate() + offset);
+        updateScheduleHeaders(currentStartDate);
+      });
+    }
+
+    if(datePicker) {
+      datePicker.addEventListener("change", (e) => {
+        let chosenDate = new Date(e.target.value);
+        let day = chosenDate.getDay();
+        let diff = chosenDate.getDate() - day + (day == 0 ? -6 : 1); 
+        
+        currentStartDate = new Date(chosenDate.setDate(diff));
+        updateScheduleHeaders(currentStartDate);
+      });
+    }
+
+    // 5. LOGIC POPUP MODAL THÔNG BÁO CHI TIẾT
+    const noticeModalOverlay = document.getElementById("noticeModalOverlay");
+    const dbOpenNoticeBtn = document.getElementById("dbOpenNoticeBtn");
+    const closeNoticeModalBtn = document.getElementById("closeNoticeModalBtn");
+
+    if (dbOpenNoticeBtn && noticeModalOverlay) {
+      dbOpenNoticeBtn.addEventListener("click", () => {
+        noticeModalOverlay.classList.add("active");
+      });
+    }
+
+    if (closeNoticeModalBtn && noticeModalOverlay) {
+      closeNoticeModalBtn.addEventListener("click", () => {
+        noticeModalOverlay.classList.remove("active");
+      });
+    }
+
+    // Đóng khi click ra vùng ngoài modal body
+    window.addEventListener("click", (e) => {
+      if (e.target === noticeModalOverlay) {
+        noticeModalOverlay.classList.remove("active");
+      }
+    });
+
+    // Chạy khởi tạo lịch tuần lần đầu
+    updateScheduleHeaders(currentStartDate);
+  </script>
+
+</body>
+</html>
